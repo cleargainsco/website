@@ -1,3 +1,4 @@
+import type { Money } from '@/types/money';
 import type { SubscriberSource } from '@/types/enums';
 
 export type WelcomeOfferCopy = {
@@ -27,4 +28,13 @@ export type SubscriberRow = {
     discount_code_used: boolean;
     synced_to_resend_at: string | null;
     created_at: string | null;
+};
+
+export type ShippingOffer = {
+    banner_text: string;
+    threshold: Money;
+};
+
+export type AdminShippingOffer = ShippingOffer & {
+    is_enabled: boolean;
 };

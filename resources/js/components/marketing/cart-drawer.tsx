@@ -3,6 +3,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PaymentMethods } from '@/components/marketing/payment-methods';
 import { ProductVisual } from '@/components/marketing/product-visual';
+import { FreeShippingProgress } from '@/components/marketing/shipping-offer';
 import {
     Sheet,
     SheetContent,
@@ -99,6 +100,9 @@ export function CartDrawer() {
                                 {formatMoney(added.subtotal)}
                             </span>
                         </div>
+                    )}
+                    {added?.subtotal && (
+                        <FreeShippingProgress subtotal={added.subtotal} />
                     )}
                     <Link
                         href={checkoutCreate()}

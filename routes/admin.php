@@ -15,6 +15,8 @@ use App\Http\Controllers\Admin\ProductBatchController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductRestorationController;
 use App\Http\Controllers\Admin\SeoPageController;
+use App\Http\Controllers\Admin\ShippingOfferController;
+use App\Http\Controllers\Admin\ShippingOfferStatusController;
 use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\WelcomeOfferController;
 use App\Http\Controllers\Admin\WelcomeOfferStatusController;
@@ -40,6 +42,10 @@ Route::middleware(['auth', 'verified', 'can:'.Permission::AdminAccess->value])
         Route::get('welcome-offer', [WelcomeOfferController::class, 'edit'])->name('welcome-offer.edit')->withHead(title: 'Welcome offer');
         Route::put('welcome-offer', [WelcomeOfferController::class, 'update'])->name('welcome-offer.update');
         Route::put('welcome-offer/status', [WelcomeOfferStatusController::class, 'update'])->name('welcome-offer.status.update');
+
+        Route::get('shipping-offer', [ShippingOfferController::class, 'edit'])->name('shipping-offer.edit')->withHead(title: 'Free shipping');
+        Route::put('shipping-offer', [ShippingOfferController::class, 'update'])->name('shipping-offer.update');
+        Route::put('shipping-offer/status', [ShippingOfferStatusController::class, 'update'])->name('shipping-offer.status.update');
 
         Route::get('subscribers', [SubscriberController::class, 'index'])->name('subscribers.index')->withHead(title: 'Subscribers');
 

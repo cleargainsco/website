@@ -9,6 +9,7 @@ import {
     ReceiptText,
     Search,
     Store,
+    Truck,
     Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -31,6 +32,7 @@ import { index as ordersIndex } from '@/routes/admin/orders';
 import { edit as homePageEdit } from '@/routes/admin/pages/home';
 import { index as productsIndex } from '@/routes/admin/products';
 import { index as seoIndex } from '@/routes/admin/seo';
+import { edit as shippingOfferEdit } from '@/routes/admin/shipping-offer';
 import { index as subscribersIndex } from '@/routes/admin/subscribers';
 import { edit as welcomeOfferEdit } from '@/routes/admin/welcome-offer';
 import type { NavItem } from '@/types';
@@ -66,6 +68,11 @@ const mainNavItems: NavItem[] = [
         title: 'Welcome offer',
         href: welcomeOfferEdit(),
         icon: Gift,
+    },
+    {
+        title: 'Free shipping',
+        href: shippingOfferEdit(),
+        icon: Truck,
     },
     {
         title: 'Subscribers',
