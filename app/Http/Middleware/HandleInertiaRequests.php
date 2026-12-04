@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use App\Enums\Permission;
 use App\Http\Controllers\Storefront\AgeVerificationController;
 use App\Http\Controllers\Storefront\WelcomeOfferClaimController;
+use App\Http\Resources\MoneyResource;
+use App\Models\ShippingOffer;
 use App\Models\WelcomeOffer;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -53,6 +55,7 @@ class HandleInertiaRequests extends Middleware
             'cartCount' => fn (): int => app(Cart::class)->count(),
             'ageVerified' => $request->cookie(AgeVerificationController::COOKIE) === '1',
             'welcomeOffer' => fn (): ?array => $this->welcomeOffer($request),
+            'shippingOffer' => fn (): ?array => $this->shippingOffer(),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
@@ -71,5 +74,18 @@ class HandleInertiaRequests extends Middleware
         $offer = WelcomeOffer::current();
 
         return $offer->isEnabled() ? $offer->copy() : null;
+    }
+
+    /**
+     * @return array{banner_text: string, threshold: MoneyResource}|null
+     */
+    private function shippingOffer(): ?array
+    {
+        $offer = ShippingOffer::current();
+
+        return $offer->isEnabled() ? [
+            'banner_text' => $offer->banner_text,
+            'threshold' => new MoneyResource($offer->threshold_minor),
+        ] : null;
     }
 }

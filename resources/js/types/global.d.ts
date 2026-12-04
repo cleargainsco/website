@@ -1,5 +1,5 @@
 import type { Auth } from '@/types/auth';
-import type { WelcomeOfferCopy } from '@/types/marketing';
+import type { ShippingOffer, WelcomeOfferCopy } from '@/types/marketing';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -17,6 +17,7 @@ declare module '@inertiajs/core' {
             cartCount: number;
             ageVerified: boolean;
             welcomeOffer: WelcomeOfferCopy | null;
+            shippingOffer: ShippingOffer | null;
             [key: string]: unknown;
         };
     }

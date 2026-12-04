@@ -4,6 +4,7 @@ import CartItemController from '@/actions/App/Http/Controllers/Storefront/CartIt
 import { OrderTotals } from '@/components/order-summary';
 import { ResearchUseNotice } from '@/components/marketing/research-use-notice';
 import { PaymentMethods } from '@/components/marketing/payment-methods';
+import { FreeShippingProgress } from '@/components/marketing/shipping-offer';
 import { brandButton } from '@/lib/brand-button';
 import { formatMoney } from '@/lib/money';
 import { create as checkout } from '@/routes/checkout';
@@ -121,6 +122,7 @@ export default function Cart({
                                 subtotal={subtotal}
                                 shipping={shipping}
                             />
+                            <FreeShippingProgress subtotal={subtotal} />
                             <Link
                                 href={checkout()}
                                 className={brandButton({ className: 'w-full' })}

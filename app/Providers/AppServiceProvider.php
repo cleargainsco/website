@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Enums\SeoPage;
+use App\Handlers\Shipping\FreeShippingOverThreshold;
 use App\Listeners\SendOrderEmails;
 use App\Models\ProductBatch;
 use App\Models\User;
@@ -23,6 +24,7 @@ use Laravel\Head\ErrorPages;
 use Laravel\Head\Facades\Head;
 use Laravel\Head\Facades\Schema;
 use Laravel\Head\HeadBuilder;
+use Shop\Contracts\ShippingCalculator;
 use Shop\Models\Order;
 use Shop\Models\Product;
 
@@ -33,7 +35,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(ShippingCalculator::class, FreeShippingOverThreshold::class);
     }
 
     /**

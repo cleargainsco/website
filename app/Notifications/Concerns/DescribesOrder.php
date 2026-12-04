@@ -27,7 +27,7 @@ trait DescribesOrder
         }
 
         if ($order->shipping_minor !== null) {
-            $message->line('**Shipping:** '.$order->shipping_minor->formatTo('en_US'))
+            $message->line('**Shipping:** '.($order->shipping_minor->isZero() ? 'Free' : $order->shipping_minor->formatTo('en_US')))
                 ->line('**Total:** '.$order->total_minor->formatTo('en_US'));
         } elseif ($order->discount_minor !== null) {
             $message->line('**Total before shipping:** '.$order->total_minor->formatTo('en_US'));

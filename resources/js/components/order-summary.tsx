@@ -30,7 +30,9 @@ export function OrderTotals({
             <div className="flex justify-between gap-4">
                 <dt className="opacity-70">Shipping and tax</dt>
                 <dd className="text-right">
-                    {shipping ? (
+                    {shipping?.minor === 0 ? (
+                        <span>Free shipping</span>
+                    ) : shipping ? (
                         <span className="tabular-nums">
                             {formatMoney(shipping)} shipping
                         </span>
