@@ -61,13 +61,16 @@ class HandleInertiaRequests extends Middleware
     }
 
     /**
-     * The popup copy for a guest who hasn't signed up or closed it yet; null otherwise.
+     * The popup copy for a guest who hasn't signed up or closed it yet; null otherwise, and
+     * on the sign-in pages, where it would cover the form.
      *
      * @return array{eyebrow: string, headline: string, body: string, button_label: string, success_headline: string, success_body: string, fine_print: string}|null
      */
     private function welcomeOffer(Request $request): ?array
     {
-        if ($request->user() !== null || $request->hasCookie(WelcomeOfferClaimController::COOKIE)) {
+        if ($request->user() !== null
+            || $request->hasCookie(WelcomeOfferClaimController::COOKIE)
+            || $request->routeIs('login', 'register', 'password.*', 'two-factor.*')) {
             return null;
         }
 

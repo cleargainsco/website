@@ -6,6 +6,7 @@ import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import MarketingLayout from '@/layouts/marketing-layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import { trackPageViews } from '@/lib/google-analytics';
 
 const storefrontPagePrefixes = ['marketing/', 'account/', 'auth/'];
 
@@ -21,7 +22,7 @@ void createInertiaApp({
             case name.startsWith('account/'):
                 return [MarketingLayout, AccountLayout];
             case name.startsWith('auth/'):
-                return AuthLayout;
+                return [MarketingLayout, AuthLayout];
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
             default:
@@ -43,6 +44,11 @@ void createInertiaApp({
 });
 
 if (typeof window !== 'undefined') {
+    trackPageViews(
+        (component) =>
+            component.startsWith('marketing/') || component.startsWith('auth/'),
+    );
+
     router.on('navigate', (event) => {
         document.documentElement.classList.toggle(
             'theme-admin',
