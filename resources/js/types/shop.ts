@@ -33,6 +33,17 @@ export type Address = {
     country: string;
 };
 
+export type CheckoutAddress = {
+    shipping_name: string;
+    shipping_phone: string | null;
+    shipping_line1: string | null;
+    shipping_line2: string | null;
+    shipping_city: string | null;
+    shipping_region: string | null;
+    shipping_postal_code: string | null;
+    shipping_country: string;
+};
+
 export type AppliedDiscount = {
     code: string;
     amount: Money;

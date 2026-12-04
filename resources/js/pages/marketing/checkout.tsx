@@ -10,74 +10,13 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PaymentMethods } from '@/components/marketing/payment-methods';
+import { ShippingAddressFields } from '@/components/marketing/shipping-address-fields';
 import { brandButton } from '@/lib/brand-button';
 import { formatMoney } from '@/lib/money';
 import { show as cartShow } from '@/routes/cart';
 import { terms } from '@/routes/policies';
 import type { Money } from '@/types/money';
-import type { AppliedDiscount, CartLine } from '@/types/shop';
-
-type AddressFields = {
-    shipping_name: string;
-    shipping_phone: string | null;
-    shipping_line1: string | null;
-    shipping_line2: string | null;
-    shipping_city: string | null;
-    shipping_region: string | null;
-    shipping_postal_code: string | null;
-    shipping_country: string;
-};
-
-const fields: {
-    name: keyof AddressFields;
-    label: string;
-    autoComplete: string;
-    optional?: boolean;
-    wide?: boolean;
-}[] = [
-    {
-        name: 'shipping_name',
-        label: 'Full name',
-        autoComplete: 'name',
-        wide: true,
-    },
-    {
-        name: 'shipping_line1',
-        label: 'Address',
-        autoComplete: 'address-line1',
-        wide: true,
-    },
-    {
-        name: 'shipping_line2',
-        label: 'Apartment, suite, etc.',
-        autoComplete: 'address-line2',
-        optional: true,
-        wide: true,
-    },
-    { name: 'shipping_city', label: 'City', autoComplete: 'address-level2' },
-    {
-        name: 'shipping_region',
-        label: 'State / region',
-        autoComplete: 'address-level1',
-    },
-    {
-        name: 'shipping_postal_code',
-        label: 'ZIP / postal code',
-        autoComplete: 'postal-code',
-    },
-    {
-        name: 'shipping_country',
-        label: 'Country',
-        autoComplete: 'country-name',
-    },
-    {
-        name: 'shipping_phone',
-        label: 'Phone',
-        autoComplete: 'tel',
-        optional: true,
-        wide: true,
-    },
-];
+import type { AppliedDiscount, CartLine, CheckoutAddress } from '@/types/shop';
 
 const CHECKOUT_FORM = 'checkout-form';
 
@@ -180,7 +119,7 @@ type DetailsStepProps = Summary & {
     step: 'details';
     discount: Discount | null;
     total: Money | null;
-    address: AddressFields;
+    address: CheckoutAddress;
 };
 
 const tabClass = (active: boolean) =>
@@ -337,47 +276,10 @@ function DetailsStep({
                                         Order updates go to {auth.user.email}.
                                     </p>
                                     <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                                        {fields.map((field) => (
-                                            <div
-                                                key={field.name}
-                                                className={
-                                                    field.wide
-                                                        ? 'grid gap-2 sm:col-span-2'
-                                                        : 'grid gap-2'
-                                                }
-                                            >
-                                                <Label htmlFor={field.name}>
-                                                    {field.label}
-                                                    {field.optional && (
-                                                        <span className="font-normal text-charcoal/50">
-                                                            {' '}
-                                                            (optional)
-                                                        </span>
-                                                    )}
-                                                </Label>
-                                                <Input
-                                                    id={field.name}
-                                                    name={field.name}
-                                                    defaultValue={
-                                                        address[field.name] ??
-                                                        ''
-                                                    }
-                                                    autoComplete={
-                                                        field.autoComplete
-                                                    }
-                                                    required={!field.optional}
-                                                    type={
-                                                        field.name ===
-                                                        'shipping_phone'
-                                                            ? 'tel'
-                                                            : 'text'
-                                                    }
-                                                />
-                                                <InputError
-                                                    message={errors[field.name]}
-                                                />
-                                            </div>
-                                        ))}
+                                        <ShippingAddressFields
+                                            address={address}
+                                            errors={errors}
+                                        />
                                         <div className="grid gap-2 sm:col-span-2">
                                             <Label htmlFor="customer_note">
                                                 Order note

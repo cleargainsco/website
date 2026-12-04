@@ -118,4 +118,10 @@ describe('who sees the popup', function () {
             ->get(route('home'))
             ->assertInertia(fn (Assert $page) => $page->where('welcomeOffer', null));
     });
+
+    test('it stays off the sign-in pages, so it never covers the form', function (string $routeName) {
+        enableWelcomeOffer();
+
+        $this->get(route($routeName))->assertInertia(fn (Assert $page) => $page->where('welcomeOffer', null));
+    })->with(['login', 'register', 'password.request']);
 });

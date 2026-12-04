@@ -20,7 +20,7 @@ final class PlaceOrderRequest extends FormRequest
     {
         return [
             'shipping_name' => ['required', 'string', 'max:255'],
-            'shipping_phone' => ['nullable', 'string', 'max:50'],
+            'shipping_phone' => ['nullable', 'string', 'regex:/^\+[1-9]\d{6,14}$/'],
             'shipping_line1' => ['required', 'string', 'max:255'],
             'shipping_line2' => ['nullable', 'string', 'max:255'],
             'shipping_city' => ['required', 'string', 'max:255'],
@@ -56,6 +56,7 @@ final class PlaceOrderRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'shipping_phone.regex' => 'Enter the full phone number, with its country.',
             'research_use.accepted' => 'Confirm these products are for laboratory research only.',
         ];
     }

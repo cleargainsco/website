@@ -45,7 +45,7 @@ test('a customer places an order, which reserves stock and emails them and the s
             ->has('lines', 1)
             ->where('address.shipping_name', $customer->name));
 
-    $response = $this->post(route('checkout.store'), shippingAddress());
+    $response = $this->post(route('checkout.store'), shippingAddress(['shipping_phone' => '+15125550100']));
 
     $order = Order::query()->sole();
     $response->assertRedirect(route('account.orders.show', ['order' => $order, 'placed' => 1]));
@@ -53,6 +53,7 @@ test('a customer places an order, which reserves stock and emails them and the s
     expect($order->user_id)->toBe($customer->id)
         ->and($order->email)->toBe('ada@example.com')
         ->and($order->status)->toBe(OrderStatus::AwaitingPayment)
+        ->and($order->shipping_phone)->toBe('+15125550100')
         ->and($order->details)->toHaveKey('research_use_confirmed_at')
         ->and($product->refresh()->stock)->toBe(3);
 
@@ -62,13 +63,13 @@ test('a customer places an order, which reserves stock and emails them and the s
     $this->get(route('cart.show'))->assertInertia(fn (Assert $page) => $page->where('cartCount', 0));
 });
 
-test('the customer must confirm research use and give an address', function () {
+test('the customer must confirm research use, give an address and a full phone number', function () {
     $product = researchPeptide()->priced()->create();
     $this->post(route('cart.items.store'), ['product' => $product->public_id, 'quantity' => 1]);
 
     $this->actingAs(User::factory()->customer()->create())
-        ->post(route('checkout.store'), shippingAddress(['research_use' => null, 'shipping_line1' => '']))
-        ->assertSessionHasErrors(['research_use', 'shipping_line1']);
+        ->post(route('checkout.store'), shippingAddress(['research_use' => null, 'shipping_line1' => '', 'shipping_phone' => '512-555-0100']))
+        ->assertSessionHasErrors(['research_use', 'shipping_line1', 'shipping_phone']);
 
     expect(Order::query()->count())->toBe(0);
 });
